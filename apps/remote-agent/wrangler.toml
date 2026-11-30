@@ -1,6 +1,7 @@
 name = "recalldispatch-a2a"
 main = "src/worker.js"
 compatibility_date = "2026-11-01"
+workers_dev = true
 
 [vars]
 # 部署 Forge App 并执行 forge register 后填入实际 App ID，或通过 wrangler secret put 设置 FORGE_APP_ID
