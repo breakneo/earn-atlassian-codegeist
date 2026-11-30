@@ -5,7 +5,7 @@
 ## 1. Core Submission Fields
 
 - **Project Name**: `RecallDispatch`
-- **Elevator Pitch / Tagline** *(131 chars, limit 200)*:
+- **Elevator Pitch / Tagline** *(133 chars, limit 200)*:
   `Real-time NHTSA & CPSC recall triage in Jira with deterministic risk scoring, SHA-256 audit trails, and an A2A 1.0 Rovo remote agent.`
 - **Main Category / Track**: `Apps for Specialized Industries`
 - **Bonus Prize Eligibility**:
@@ -16,7 +16,7 @@
 - **Public GitHub Repository URL**:
   `https://github.com/breakneo/earn-atlassian-codegeist`
 - **Production Installation Link**:
-  `[Pending Production Sharing activation — updating immediately after Step 4]`
+  `https://developer.atlassian.com/console/install/540cbb63-6feb-4985-b94c-245c73c0af39?signature=AYABeNStnd7K%2FNrwLuBPIy9KTKIAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBt2cUuCWU5xH744HDqMOF1wAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDJmB5rSrZ%2BLBKdbbLQIBEIA7e%2BgwPlDqnKWPwYyrU4zZdvrZG34jqLPaNIkIQHvrsCMo7%2B3kQmeUhwtiXRtpxVwqQJxN5zoBrvHv3UUAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgFet32kIM8SJIuuUrQJkIycAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMJwc64uPoz46CKH6UAgEQgDtGj823Gyix0bqYoOrPd7CAuWgxQhq8nm35I7iTYyzV0nDmKoQXDkqMq3elhkkdO3QwhCa8hBknvrmmWgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAbs2Htz3IuJ2T80Q5TZ6i7QAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAzOOwo3dYOroFXGdtQCARCAO7F8xkoZ%2FrBObMHLTunwytZvU4xIq%2F5kPcip9Z2LTVdlb1yC4thnVAs0EqEL3LKkVEt5tEm7vKZiTjnjAgAAAAAMAAAQAAAAAAAAAAAAAAAAAOT68N1XK2gXmruv3vzROq7%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJ%2BZxD%2BDbE%2BWFwEdvu1HxeGV0mIBq5mMJV6CMPdV1hsExYqEh4gWZ%2BkCUrUL4IvnS0mrsoJSeMbByIu4uGXCq9W%2Fmk%3D&product=jira`
 - **Forge App ID**:
   `540cbb63-6feb-4985-b94c-245c73c0af39`
 - **A2A Remote Endpoint**:
@@ -70,7 +70,7 @@ Fleet operators, medical clinics, utility depots, and logistics centers manage m
 
 ## 4. Superteam Earn Proof of Work Asset (Per Owner MEMORY.md)
 - **Project Title**: `RecallDispatch — Real-Time NHTSA/CPSC Safety Recall Intelligence & Assignable Jira A2A 1.0 Agent`
-- **Description (177 chars, <=180 limit)**:
+- **Description (178 chars, <=180 limit)**:
   `Built RecallDispatch for Codegeist 2026: Atlassian Forge Jira app + A2A 1.0 SSE Rovo Agent on Cloudflare Workers uniting live NHTSA/CPSC recalls, SLA scoring, and SHA-256 audits.`
 - **Skills**: `Full-Stack Development`, `AI / Agents`, `API Integration`
 - **Sub Skills**: `Atlassian Forge`, `A2A 1.0 Protocol`, `Cloudflare Workers`, `Jira UI Kit 2`, `Teamwork Graph`
