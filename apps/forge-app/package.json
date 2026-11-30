@@ -2,7 +2,6 @@
   "name": "recalldispatch-forge-app",
   "version": "0.1.0",
   "private": true,
-  "type": "module",
   "description": "RecallDispatch Forge app for Atlassian Codegeist 2026 (rovo:agentConnector + graph:connector + Jira UI Kit)",
   "scripts": {
     "lint": "forge lint",

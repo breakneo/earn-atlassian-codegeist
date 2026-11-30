@@ -100,6 +100,9 @@ function modelsMatch(assetModel, recallModel) {
   return a === r || r.includes(a) || a.includes(r);
 }
 
+const CONSUMER_EQUIPMENT_NOISE_RE =
+  /\b(toy|toys|children'?s|infant|baby|toddler|stroller|crib|plush|doll|pacifier|playset|headband|foam stick|activity board|reclining chair|stuffed animal|costume|jewelry|balloon)\b/i;
+
 function recallAppliesToAsset(asset, recall) {
   if (!asset || !recall) return false;
 
@@ -120,6 +123,13 @@ function recallAppliesToAsset(asset, recall) {
       recall.manufacturer || ""
     }`.toLowerCase();
     const keywords = Array.isArray(asset.keywords) ? asset.keywords : [];
+    const noiseMatch = haystack.match(CONSUMER_EQUIPMENT_NOISE_RE);
+    if (noiseMatch) {
+      const explicitNoiseKeyword = keywords.some((kw) =>
+        CONSUMER_EQUIPMENT_NOISE_RE.test(String(kw))
+      );
+      if (!explicitNoiseKeyword) return false;
+    }
     const hitKeyword = keywords.some((kw) => haystack.includes(String(kw).toLowerCase()));
     const hitBrand = asset.make && haystack.includes(String(asset.make).toLowerCase());
     return Boolean(hitKeyword || hitBrand);

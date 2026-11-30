@@ -131,3 +131,43 @@ test("synced core bundles in forge-app and remote-agent match packages/core/src 
     }
   }
 });
+
+test("matchAssetsAgainstRecalls filters consumer toy CPSC recalls from industrial equipment while keeping real power/tool recalls", () => {
+  const equipmentAsset = {
+    id: "equip-test",
+    kind: "equipment",
+    name: "Substation Portable Lithium Power Station Units",
+    keywords: ["lithium", "battery", "power"],
+    make: "FieldPower",
+    criticality: "critical"
+  };
+  const { matches } = matchAssetsAgainstRecalls([equipmentAsset], [
+    {
+      id: "CPSC-26766",
+      source: "CPSC",
+      campaignNumber: "26766",
+      manufacturer: "ZMC Group",
+      component: "Light-Up Children's Toys",
+      model: "Light-Up Children's Toys",
+      summary: "Battery-operated light-up toys including foam sticks and headbands.",
+      remedy: "Stop using toys.",
+      parkIt: false,
+      parkOutSide: true
+    },
+    {
+      id: "CPSC-26792",
+      source: "CPSC",
+      campaignNumber: "26792",
+      manufacturer: "NEWDERY",
+      component: "Lithium Power Banks",
+      model: "NEWDERY power banks",
+      summary: "Rechargeable lithium-ion battery power bank overheating fire hazard.",
+      remedy: "Replace unit.",
+      parkIt: false,
+      parkOutSide: true
+    }
+  ]);
+
+  assert.equal(matches.length, 1);
+  assert.equal(matches[0].recall.campaignNumber, "26792");
+});

@@ -92,12 +92,31 @@ export function createRemoteRouter({
       // /a2a/json-rpc 强制校验 JSON Content-Type
       const contentType = request.headers.get("content-type") || "";
       if (!contentType.toLowerCase().startsWith("application/json")) {
+        logger.info?.(
+          JSON.stringify({
+            event: "a2a.http",
+            path: url.pathname,
+            contentType,
+            a2aVersion: request.headers.get("a2a-version") || "",
+            status: 415
+          })
+        );
         return new Response(null, { status: 415 });
       }
 
       const rawBody = await request.text();
       const userToken = request.headers.get("x-forge-oauth-user") || undefined;
-      return a2a.handleRpc(rawBody, { fitClaims, userToken });
+      const res = await a2a.handleRpc(rawBody, { fitClaims, userToken });
+      logger.info?.(
+        JSON.stringify({
+          event: "a2a.http",
+          path: url.pathname,
+          contentType,
+          a2aVersion: request.headers.get("a2a-version") || "",
+          status: res.status
+        })
+      );
+      return res;
     }
 
     return new Response("Not Found", { status: 404 });

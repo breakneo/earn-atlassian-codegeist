@@ -286,13 +286,15 @@ test("SendStreamingMessage emits ordered SSE with collapsed <details> (never <de
   assert.match(res.headers.get("content-type") || "", /text\/event-stream/);
   const streamText = await res.text();
 
-  // 严格禁用 <details open>（Atlassian 官方文档不兼容）
+  // 严格禁用 <details open>（Atlassian 官方文档不兼容）与已废弃的 final 字段
   assert.doesNotMatch(streamText, /<details\s+open/i);
   assert.match(streamText, /<details>/);
   assert.match(streamText, /TASK_STATE_WORKING/);
   assert.match(streamText, /artifactUpdate/);
   assert.match(streamText, /TASK_STATE_COMPLETED/);
-  assert.match(streamText, /"final":true/);
+  assert.doesNotMatch(streamText, /"final":/);
+  assert.match(streamText, /"statusUpdate":\{/);
+  assert.match(streamText, /"metadata":\{\}/);
 
   // 解析首个 task.id 并验证 GetTask & CancelTask
   const firstLine = streamText.split("\n\n").find((l) => l.startsWith("data:"));

@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import ForgeReconciler, {
-  Badge,
   Box,
   Button,
   DynamicTable,
@@ -221,9 +220,9 @@ const App = () => {
           <Button appearance="default" isDisabled={Boolean(busyAction) || summary.totalAssets === 0} onClick={handleSyncLive}>
             {busyAction === "sync" ? "Syncing..." : "Refresh Live NHTSA / CPSC Feeds"}
           </Button>
-          <Badge appearance="primary">{summary.totalAssets} Assets</Badge>
-          <Badge appearance="important">{summary.totalMatches} Active Recalls</Badge>
-          <Badge appearance="removed">{summary.doNotDriveCount} Do-Not-Drive</Badge>
+          <Lozenge appearance="inprogress">{summary.totalAssets} Assets</Lozenge>
+          <Lozenge appearance="removed">{summary.totalMatches} Active Recalls</Lozenge>
+          <Lozenge appearance="moved">{summary.doNotDriveCount} Do-Not-Drive</Lozenge>
         </Inline>
 
         <Inline space="space.100" alignBlock="end">
@@ -232,7 +231,7 @@ const App = () => {
             label="Add Vehicle by 17-Character VIN (NHTSA vPIC Live Decode)"
             placeholder="e.g. 1FTFW1E84RFA00001"
             value={vinInput}
-            onChange={(e) => setVinInput(e.target.value)}
+            onChange={(e) => setVinInput(typeof e === "string" ? e : e?.target?.value ?? "")}
           />
           <Button appearance="subtle" isDisabled={Boolean(busyAction) || !vinInput.trim()} onClick={handleAddVin}>
             {busyAction === "vin" ? "Decoding VIN..." : "Decode & Scan VIN"}

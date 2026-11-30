@@ -4,7 +4,7 @@
 // 3) Teamwork Graph ingestion 严格检查 response.results.rejected 并返回可观测日志
 
 import Resolver from "@forge/resolver";
-import api, { route } from "@forge/api";
+import { asUser, route } from "@forge/api";
 import { kvs } from "@forge/kvs";
 import { graph } from "@forge/teamwork-graph";
 
@@ -19,7 +19,8 @@ import {
   matchAssetsAgainstRecalls
 } from "./core/index.js";
 
-const resolver = new Resolver();
+const ResolverCtor = Resolver?.default || Resolver;
+const resolver = new ResolverCtor();
 
 const ASSETS_KEY = "recalldispatch:assets:v1";
 const LAST_SYNC_KEY = "recalldispatch:lastSync:v1";
@@ -173,6 +174,24 @@ resolver.define("addAssetByVin", async ({ payload }) => {
   return { ok: true, decoded, state };
 });
 
+async function resolveProjectIssueTypeId(projectKey) {
+  try {
+    const res = await asUser().requestJira(route`/rest/api/3/project/${projectKey}`, {
+      headers: { Accept: "application/json" }
+    });
+    if (!res.ok) return null;
+    const project = await res.json();
+    const types = Array.isArray(project?.issueTypes) ? project.issueTypes.filter((t) => !t.subtask) : [];
+    const preferred =
+      types.find((t) => /^(task|任务)$/i.test(t.name || "")) ||
+      types.find((t) => /story|incident|request|工作/i.test(t.name || "")) ||
+      types[0];
+    return preferred?.id || null;
+  } catch {
+    return null;
+  }
+}
+
 resolver.define("createDispatchIssue", async ({ payload, context }) => {
   const projectKey = context?.extension?.project?.key || payload?.projectKey;
   const match = payload?.match;
@@ -180,6 +199,7 @@ resolver.define("createDispatchIssue", async ({ payload, context }) => {
     return { ok: false, error: "Missing Jira projectKey or recall match payload." };
   }
 
+  const issueTypeId = await resolveProjectIssueTypeId(projectKey);
   const playbook = await buildDispatchPlaybook(match, { issueKey: `${projectKey}-NEW` });
   const titlePrefix = match.recall.parkIt ? "[DO NOT DRIVE]" : `[${match.risk.tier}]`;
   const summaryText = `${titlePrefix} ${match.recall.source} ${match.recall.campaignNumber} — ${match.asset.name}`.slice(
@@ -250,14 +270,14 @@ resolver.define("createDispatchIssue", async ({ payload, context }) => {
     ]
   };
 
-  const response = await api.asUser().requestJira(route`/rest/api/3/issue`, {
+  const response = await asUser().requestJira(route`/rest/api/3/issue`, {
     method: "POST",
     headers: { Accept: "application/json", "Content-Type": "application/json" },
     body: JSON.stringify({
       fields: {
         project: { key: projectKey },
         summary: summaryText,
-        issuetype: { name: "Task" },
+        issuetype: issueTypeId ? { id: issueTypeId } : { name: "Task" },
         description: adfDescription
       }
     })
@@ -282,12 +302,13 @@ function extractTextFromAdf(node) {
 }
 
 async function fetchBackendTeamworkGraphContext(accountId) {
-  if (!accountId || typeof api.asUser().requestTeamworkGraph !== "function") {
+  const userClient = asUser();
+  if (!accountId || typeof userClient.requestTeamworkGraph !== "function") {
     return { available: false, teamsCount: 0, note: "Teamwork Graph unavailable in current site" };
   }
   try {
     const userAri = `ari:cloud:identity::user/${accountId}`;
-    const res = await api.asUser().requestTeamworkGraph(
+    const res = await userClient.requestTeamworkGraph(
       `query recallDispatchUserWork($userId: ID!) {
         atlassianUserAssignedJiraWorkItems(userId: $userId, first: 5) {
           edges {
@@ -326,7 +347,7 @@ resolver.define("getIssueRecallContext", async ({ context }) => {
     return { ok: false, error: "Missing Jira issue key in context." };
   }
 
-  const issueRes = await api.asUser().requestJira(route`/rest/api/3/issue/${issueKey}?fields=summary,description,assignee`, {
+  const issueRes = await asUser().requestJira(route`/rest/api/3/issue/${issueKey}?fields=summary,description,assignee`, {
     headers: { Accept: "application/json" }
   });
   if (!issueRes.ok) {

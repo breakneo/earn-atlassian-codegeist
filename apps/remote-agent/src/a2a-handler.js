@@ -22,10 +22,13 @@ function nowIso() {
 function makeAgentMessage(taskId, contextId, text) {
   return {
     role: "ROLE_AGENT",
-    parts: text ? [{ text, mediaType: "text/markdown" }] : [],
+    parts: text ? [{ text, mediaType: "text/markdown", metadata: {} }] : [],
     messageId: globalThis.crypto.randomUUID(),
     taskId,
-    contextId
+    contextId,
+    metadata: {},
+    extensions: [],
+    referenceTaskIds: []
   };
 }
 
@@ -34,8 +37,9 @@ function makeArtifact(artifactId, name, description, text) {
     artifactId,
     name,
     description,
-    parts: [{ text, mediaType: "text/markdown" }],
-    metadata: {}
+    parts: [{ text, mediaType: "text/markdown", metadata: {} }],
+    metadata: {},
+    extensions: []
   };
 }
 
@@ -414,6 +418,15 @@ export function createA2aHandler({
     }
 
     const method = normalizeMethodName(body.method);
+    logger.info?.(
+      JSON.stringify({
+        event: "a2a.rpc",
+        method: body.method,
+        normalizedMethod: method,
+        idType: typeof body.id,
+        partsCount: Array.isArray(body.params?.message?.parts) ? body.params.message.parts.length : 0
+      })
+    );
     if (!method) {
       return new Response(
         JSON.stringify(buildJsonRpcError(body.id, -32601, `Method not found: ${body.method}`)),
@@ -522,7 +535,8 @@ export function createA2aHandler({
         contextId: taskRecord.contextId,
         status: taskRecord.status,
         artifacts: taskRecord.artifacts,
-        history: taskRecord.history
+        history: taskRecord.history,
+        metadata: {}
       };
       return new Response(
         JSON.stringify({ jsonrpc: "2.0", id: body.id, result: { task: publicTask } }),
@@ -535,7 +549,9 @@ export function createA2aHandler({
     const stream = new ReadableStream({
       async start(controller) {
         let emittedFirstTaskEvent = false;
+        let eventsSent = 0;
         const sendSse = (resultObj) => {
+          eventsSent += 1;
           const line = `data: ${JSON.stringify({ jsonrpc: "2.0", id: body.id, result: resultObj })}\n\n`;
           controller.enqueue(encoder.encode(line));
         };
@@ -557,7 +573,8 @@ export function createA2aHandler({
                     contextId,
                     artifact: payload,
                     append: false,
-                    lastChunk: true
+                    lastChunk: true,
+                    metadata: {}
                   }
                 });
                 return;
@@ -580,7 +597,8 @@ export function createA2aHandler({
                     contextId: taskRecord.contextId,
                     status: taskRecord.status,
                     artifacts: [],
-                    history: []
+                    history: [],
+                    metadata: {}
                   }
                 });
               } else {
@@ -589,13 +607,14 @@ export function createA2aHandler({
                     taskId,
                     contextId,
                     status: taskRecord.status,
-                    final: kind === "completed"
+                    metadata: {}
                   }
                 });
               }
             }
           });
         } catch (err) {
+          logger.warn?.(`A2A stream error for ${taskId}: ${err instanceof Error ? err.message : "unknown"}`);
           const failMsg = makeAgentMessage(
             taskId,
             contextId,
@@ -611,10 +630,11 @@ export function createA2aHandler({
               taskId,
               contextId,
               status: taskRecord.status,
-              final: true
+              metadata: {}
             }
           });
         } finally {
+          logger.info?.(JSON.stringify({ event: "a2a.stream.done", taskId, eventsSent }));
           controller.close();
         }
       }
@@ -623,9 +643,8 @@ export function createA2aHandler({
     return new Response(stream, {
       status: 200,
       headers: {
-        "content-type": "text/event-stream; charset=utf-8",
-        "cache-control": "no-cache, no-transform",
-        connection: "keep-alive"
+        "content-type": "text/event-stream",
+        "cache-control": "no-cache"
       }
     });
   }
