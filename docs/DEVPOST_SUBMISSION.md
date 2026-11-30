@@ -64,7 +64,11 @@ Fleet operators, medical clinics, utility depots, and logistics centers manage m
 ---
 
 ## 3. Verification Status Snapshot (Pre-Submit)
-- Verified real Form Structure & Required Fields on Devpost: `[To be updated in Step 5 after inspecting Devpost submission wizard]`
+- **Public GitHub Repo**: `https://github.com/breakneo/earn-atlassian-codegeist` (`HTTP/2 200` verified)
+- **Production Installation Link**: `https://developer.atlassian.com/console/install/540cbb63-6feb-4985-b94c-245c73c0af39?...&product=jira` (`Sharing with anyone`, Jira checked, `HTTP/2 200` verified)
+- **A2A 1.0 Remote Endpoint**: `https://recalldispatch-a2a.breakneo.workers.dev/healthz` (`HTTP/2 200`, `protocol: a2a-1.0`, `streaming: true`, `configured: true`)
+- **Automated Verification**: `npm run sync:core:check && npm test` (13/13 pass, exit code `0`) and `npm run test:live` (1/1 live NHTSA vPIC / NHTSA Recalls / CPSC SaferProducts API pass)
+- **Pending Human Steps**: Pass Devpost `Create project` reCAPTCHA gate and attach <5-minute English YouTube demo video URL before clicking Submit.
 
 ---
 
