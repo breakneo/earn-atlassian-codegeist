@@ -1,0 +1,10 @@
+{
+  "name": "recalldispatch-remote-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "RecallDispatch A2A 1.0 Remote Agent Service (Cloudflare Workers + Node.js 24 compatible)",
+  "scripts": {
+    "start": "node src/node-server.js"
+  }
+}

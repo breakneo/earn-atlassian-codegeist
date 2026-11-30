@@ -1,0 +1,124 @@
+app:
+  id: ari:cloud:ecosystem::app/REPLACE_WITH_FORGE_REGISTER_APP_ID
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+
+environment:
+  variables:
+    - REMOTE_BASE_URL
+
+modules:
+  rovo:agentConnector:
+    - key: recall-dispatch-agent
+      name: RecallDispatch Agent
+      description: Assignable safety & recall triage agent powered by live NHTSA vPIC, NHTSA Recalls, and CPSC SaferProducts feeds over A2A 1.0 streaming.
+      icon: resource:agent-resources;icons/recall-dispatch.svg
+      conversationStarters:
+        - Scan our fleet ledger for active NHTSA & CPSC recalls
+        - Decode VIN 1FTFW1E84RFA00001 and check Do-Not-Drive alerts
+        - Draft a dispatch playbook and SHA-256 audit receipt for this ticket
+      productContexts:
+        - jira
+      protocols:
+        agent2Agent:
+          version: "1.0"
+          jsonRpcTransport:
+            endpoint: a2a-json-rpc
+            streaming: true
+
+  endpoint:
+    - key: a2a-json-rpc
+      remote: recall-agent-remote
+      route:
+        path: /a2a/json-rpc
+
+  graph:connector:
+    - key: recall-graph-connector
+      name: RecallDispatch Safety Feed
+      icons:
+        light: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+        dark: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+      objectTypes:
+        - atlassian:document
+      capabilities:
+        replicatesPermissions: false
+        syncFidelity: upsert
+        supportsIncrementalSync: false
+      datasource:
+        formConfiguration:
+          instructions:
+            - RecallDispatch connects directly to public zero-key NHTSA and CPSC recall APIs. No external API key is required.
+            - Optionally customize default facility equipment keywords to watch in Teamwork Graph.
+          form:
+            - key: recallFeedConfig
+              type: header
+              title: Regulatory Feed Preferences
+              description: Configure optional default CPSC product keywords synced into Atlassian Teamwork Graph.
+              properties:
+                - key: equipmentKeywords
+                  label: Default Equipment Keywords (comma-separated)
+                  type: string
+                  isRequired: false
+          validateConnection:
+            function: validateConnectionFn
+        onConnectionChange:
+          function: onConnectionChangeFn
+
+  jira:projectPage:
+    - key: recall-command-center
+      resource: project-page-ui
+      render: native
+      resolver:
+        function: resolver
+      title: RecallDispatch
+      icon: resource:agent-resources;icons/recall-dispatch.svg
+
+  jira:issuePanel:
+    - key: recall-issue-panel
+      resource: issue-panel-ui
+      render: native
+      resolver:
+        function: resolver
+      title: RecallDispatch Risk & Playbook
+      icon: resource:agent-resources;icons/recall-dispatch.svg
+
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: validateConnectionFn
+      handler: index.validateConnectionFn
+    - key: onConnectionChangeFn
+      handler: index.onConnectionChangeFn
+
+remotes:
+  - key: recall-agent-remote
+    baseUrl: ${REMOTE_BASE_URL}
+    operations:
+      - compute
+      - fetch
+
+resources:
+  - key: project-page-ui
+    path: src/frontend/project-page.jsx
+  - key: issue-panel-ui
+    path: src/frontend/issue-panel.jsx
+  - key: agent-resources
+    path: resources
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - storage:app
+    - write:object:jira
+    - read:object:jira
+    - delete:object:jira
+    - read:graph:user:atlassian
+  external:
+    fetch:
+      backend:
+        - address: https://api.nhtsa.gov
+        - address: https://vpic.nhtsa.dot.gov
+        - address: https://www.saferproducts.gov

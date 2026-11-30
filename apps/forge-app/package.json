@@ -1,0 +1,21 @@
+{
+  "name": "recalldispatch-forge-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "RecallDispatch Forge app for Atlassian Codegeist 2026 (rovo:agentConnector + graph:connector + Jira UI Kit)",
+  "scripts": {
+    "lint": "forge lint",
+    "deploy": "forge deploy",
+    "install:site": "forge install --demo-site"
+  },
+  "dependencies": {
+    "@forge/api": "^6.0.0",
+    "@forge/bridge": "^5.0.0",
+    "@forge/kvs": "^2.1.0",
+    "@forge/react": "^11.0.0",
+    "@forge/resolver": "^1.7.0",
+    "@forge/teamwork-graph": "^5.4.0",
+    "react": "^18.2.0"
+  }
+}

@@ -1,0 +1,11 @@
+node_modules/
+.DS_Store
+.env
+.env.*
+*.log
+dist/
+build/
+coverage/
+.wrangler/
+apps/forge-app/node_modules/
+apps/forge-app/.forge/

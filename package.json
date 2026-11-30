@@ -1,0 +1,17 @@
+{
+  "name": "earn-atlassian-codegeist-recalldispatch",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "RecallDispatch — Real-Time Fleet & Medical/Industrial Recall Intelligence and Assignable Jira Remote Agent (Codegeist 2026)",
+  "scripts": {
+    "sync:core": "node scripts/sync-core.mjs",
+    "test": "node --test tests/core-engine.test.js tests/a2a-remote.test.js",
+    "test:live": "node --test tests/live-api-smoke.test.js",
+    "test:all": "node --test tests/*.test.js",
+    "start:remote": "node apps/remote-agent/src/node-server.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
