@@ -65,22 +65,22 @@ Fleet operators, medical clinics, utility depots, and logistics centers manage m
 
 ## 3. Verification Status Snapshot (Pre-Submit)
 - **Devpost Draft `#1327516`**:
-  - **Project Overview (`project-overview/edit`)**: Saved (`DRAFT`, `2/5 steps done`) — `RecallDispatch` + 133-char Elevator pitch.
-  - **Project Details (`project_details/edit`)**: Saved Story Markdown, 8 `Built with` tags (`atlassian-forge`, `atlassian-rovo`, `jira`, `a2a-protocol`, `teamwork-graph`, `cloudflare-workers`, `node.js`, `react`), and 2 `"Try it out"` links (`https://github.com/breakneo/earn-atlassian-codegeist` + `https://recalldispatch-a2a.breakneo.workers.dev/healthz` — Devpost enforces a **255-char max** on `"Try it out"` URLs, so the full KMS-signed Production Installation Link is placed in `Additional info` + `README.md`).
+  - **Progress**: `DRAFT` · **`3/5 steps done`** (`Manage team` ✓, `Project overview` ✓, `Project details` ✓).
+  - **Project Overview (`project-overview/edit`)**: Saved — `RecallDispatch` + 133-char Elevator pitch.
+  - **Project Details (`project_details/edit`)**: Saved — Story Markdown, 8 `Built with` tags (`atlassian-forge`, `atlassian-rovo`, `jira`, `a2a-protocol`, `teamwork-graph`, `cloudflare-workers`, `node.js`, `react`), 2 `"Try it out"` links (`https://github.com/breakneo/earn-atlassian-codegeist` + `https://recalldispatch-a2a.breakneo.workers.dev/healthz`), **5 `3:2` (`1500x1000`) pure-English Image Gallery screenshots with English captions**, and **live public YouTube Demo Video URL (`https://youtu.be/N_jQMazSH_0`)**.
   - **Additional Info (`additional-info/edit`)**: Saved all technical/project fields (`Start date: 2026-11-30`, `New`, full Production Installation Link, App ID `540cbb63-6feb-4985-b94c-245c73c0af39`, Main Technology Requirement, Track `Apps for Specialized Industries` + rationale, Bonus Prize `Best Agents - Rovo/Assignable agents`, Judge Testing Instructions, Forge feedback, and AI tools disclosure).
   - **Draft URLs**:
     - Overview: `https://devpost.com/submit-to/31572-codegeist-2026-build-with-context-ship-with-confidence/manage/submissions/1327516-recalldispatch/project-overview/edit`
     - Details: `https://devpost.com/submit-to/31572-codegeist-2026-build-with-context-ship-with-confidence/manage/submissions/1327516-recalldispatch/project_details/edit`
     - Additional Info: `https://devpost.com/submit-to/31572-codegeist-2026-build-with-context-ship-with-confidence/manage/submissions/1327516-recalldispatch/additional-info/edit`
+- **Demo Video (Published Public on YouTube)**: `https://youtu.be/N_jQMazSH_0` (`HTTP 200` oEmbed verified; `191.05s` / `03:11`, 1920x1080 30fps H.264/AAC, `13.62 MB`, title: `RecallDispatch — Real-Time NHTSA/CPSC Recall Intelligence & Assignable Jira A2A 1.0 Agent`)
 - **Public GitHub Repo**: `https://github.com/breakneo/earn-atlassian-codegeist` (`HTTP/2 200` verified)
 - **Production Installation Link**: Placed in `README.md` and saved cleanly inside Devpost `Additional info -> * Provide a URL to an installation link` (`1,090` chars, no truncation on `additional-info/edit`)
 - **A2A 1.0 Remote Endpoint**: `https://recalldispatch-a2a.breakneo.workers.dev/healthz` (`HTTP/2 200`, `protocol: a2a-1.0`, `streaming: true`, `configured: true`)
 - **Automated Verification**: `node scripts/sync-core.mjs --check && npm test` (13/13 pass, exit code `0`) and `npm run test:live` (1/1 live NHTSA vPIC / NHTSA Recalls / CPSC SaferProducts API pass)
-- **Pending Owner Steps (Before `2026-12-22 12:00 PST` / Beijing `2026-12-23 04:00`)**:
-  1. Upload 3 privacy-cropped screenshots in `Project details -> Image gallery` (`docs/images/01-project-command-center.png`, `02-issue-risk-panel.png`, `03-rovo-a2a-streaming.png`).
-  2. Record & upload `<5 min` English YouTube demo video (`docs/DEMO_VIDEO_SCRIPT.md`) and paste into `Project details -> * Demo video URL`.
-  3. Complete personal/legal items on `Additional info` (`* Submitter Type`, `* Submitter Country of Residence`, 2 Forge survey ratings, and the 3 legal eligibility checkboxes) and click `Save & continue`.
-  4. Check `Official Rules & Terms` on `Submit project` and click final Submit.
+- **Remaining Final Owner Step (1 Minute, Before `2026-12-22 12:00 PST` / Beijing `2026-12-23 04:00`)**:
+  1. On `Additional info` (`additional-info/edit`), pick `* Submitter Type`, `* Submitter Country of Residence`, 2 Forge survey ratings, and tick the 3 legal eligibility checkboxes -> `Save & continue`.
+  2. On `Submit project`, tick Official Rules & Devpost Terms of Service and click `Submit project`. (Optional: also upload `out/devpost-media/00-thumbnail-cover-3x2.png` on `Project overview -> Thumbnail` if not auto-inherited from Gallery #1.)
 
 ### 3B. Additional Info Copy (Verified Saved in Draft `#1327516`)
 - **Canada Province / Organization Name / Project Start Date / New vs Existing**: `N/A` / `N/A` / `2026-11-30` / `New`
