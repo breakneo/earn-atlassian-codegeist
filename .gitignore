@@ -9,3 +9,4 @@ coverage/
 .wrangler/
 apps/forge-app/node_modules/
 apps/forge-app/.forge/
+out/
