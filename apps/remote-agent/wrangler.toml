@@ -4,5 +4,5 @@ compatibility_date = "2026-11-01"
 workers_dev = true
 
 [vars]
-# 部署 Forge App 并执行 forge register 后填入实际 App ID，或通过 wrangler secret put 设置 FORGE_APP_ID
-FORGE_APP_ID = "REPLACE_WITH_FORGE_APP_ID"
+# 已绑定 RecallDispatch 真实 Forge App ID（用于校验 FIT aud）
+FORGE_APP_ID = "540cbb63-6feb-4985-b94c-245c73c0af39"

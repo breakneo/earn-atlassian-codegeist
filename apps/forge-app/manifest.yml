@@ -1,5 +1,5 @@
 app:
-  id: ari:cloud:ecosystem::app/REPLACE_WITH_FORGE_REGISTER_APP_ID
+  id: ari:cloud:ecosystem::app/540cbb63-6feb-4985-b94c-245c73c0af39
   runtime:
     name: nodejs24.x
     memoryMB: 256
@@ -13,7 +13,8 @@ modules:
   rovo:agentConnector:
     - key: recall-dispatch-agent
       name: RecallDispatch Agent
-      description: Assignable safety & recall triage agent powered by live NHTSA vPIC, NHTSA Recalls, and CPSC SaferProducts feeds over A2A 1.0 streaming.
+      description: Assignable safety & recall triage agent powered by live NHTSA vPIC,
+        NHTSA Recalls, and CPSC SaferProducts feeds over A2A 1.0 streaming.
       icon: resource:agent-resources;icons/recall-dispatch.svg
       conversationStarters:
         - Scan our fleet ledger for active NHTSA & CPSC recalls
@@ -49,13 +50,16 @@ modules:
       datasource:
         formConfiguration:
           instructions:
-            - RecallDispatch connects directly to public zero-key NHTSA and CPSC recall APIs. No external API key is required.
-            - Optionally customize default facility equipment keywords to watch in Teamwork Graph.
+            - RecallDispatch connects directly to public zero-key NHTSA and CPSC
+              recall APIs. No external API key is required.
+            - Optionally customize default facility equipment keywords to watch
+              in Teamwork Graph.
           form:
             - key: recallFeedConfig
               type: header
               title: Regulatory Feed Preferences
-              description: Configure optional default CPSC product keywords synced into Atlassian Teamwork Graph.
+              description: Configure optional default CPSC product keywords synced into
+                Atlassian Teamwork Graph.
               properties:
                 - key: equipmentKeywords
                   label: Default Equipment Keywords (comma-separated)
